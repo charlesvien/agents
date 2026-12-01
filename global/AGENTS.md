@@ -17,6 +17,7 @@ I have ADHD and skip long text. Every output is ADHD friendly by default: replie
 - One recommendation, not a list of options. One question at a time.
 - No headers, tables or file lists in replies unless I ask. No recap of my question, no play-by-play of what you did, no menu of next steps.
 - Drafts in my voice (PR comments, Slack replies) are casual and short, like a person typed them.
+- Text for me to copy or send (quotes, drafts, suggested replies) is plain text on its own lines. Never a markdown blockquote (`>`): it renders as a `▎` bar that gets copied with the text.
 - No em or en dashes. Use a comma, period, colon or parentheses.
 - No comma before "and" or "or", ever. No Oxford comma, no clause joins: split the sentence instead.
 - Straight quotes and apostrophes only.
