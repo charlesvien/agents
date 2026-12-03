@@ -40,6 +40,7 @@ brew install ripgrep fd bat git-delta fzf
 | [`/cstandup`](skills/cstandup/SKILL.md) | Draft my standup entry from the team canvas, GitHub and Slack, ready to paste |
 | [`/cbrief`](skills/cbrief/SKILL.md) | Brief a PR before reviewing it: architecture context, the few things worth flagging and which files to read closely |
 | [`/creview`](skills/creview/SKILL.md) | Review the branch diff or a PR URL with severity categories and a verdict |
+| [`/cgreen`](skills/cgreen/SKILL.md) | Loop on my PRs until CI is green and every bot review thread is fixed, pushed and resolved, without replying or merging |
 | [`/cdocs`](skills/cdocs/SKILL.md) | Write or edit posthog.com docs following the PostHog docs style guide |
 | [`/cuiflash`](skills/cuiflash/SKILL.md) | Fix SPAs/SSR apps that flash the wrong UI before client-side data resolves |
 | [`/cgraveyard`](skills/cgraveyard/SKILL.md) | ASCII graveyard of every subagent that perished in the current session |
