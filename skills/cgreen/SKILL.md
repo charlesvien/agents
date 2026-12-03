@@ -54,7 +54,8 @@ For each PR this prints the head SHA, mergeability, check counts, every failing 
 **2. Work out what is real.**
 
 - **Failing checks.** Read the failing log before touching code: `gh run view <run id> --repo <owner/repo> --log-failed`, with the run id taken from the check link. Use the repo's CI debugging skill if it has one. If this PR caused the failure, fix it. If it didn't (also red on the base branch, an infra error, a timeout, a known flake), run `gh run rerun <run id> --repo <owner/repo> --failed` once. If it fails the same way again, stop re-running it and put it in the report.
-- **Bot threads.** Bots are often wrong, so check each claim against the code before changing anything. Valid: fix it properly. Not valid or not worth doing: change nothing and keep a one-line reason for the report.
+- **Bot threads.** Bots are often wrong, so check each claim against the code before changing anything. Valid: fix it properly. Not valid or not worth doing: change nothing and dismiss it with evidence.
+- **Dismissals need evidence.** Dismissing a bot finding or writing off a failing check as not ours is a claim, so prove it with something Charles can check: the `file:line` that already handles the case, a command or test you ran with its output or a link to the same failure on the base branch. "Looks fine", "unlikely" and "out of scope" are not evidence. If you can't produce any, it isn't dismissed: fix it.
 - **Top-level bot comments and reviews** can carry findings too. Judge them the same way. There is nothing to resolve on those.
 - **Conflicts.** If `mergeable` is `CONFLICTING`, rebase onto the base branch. In a stack use `gh stack rebase`.
 
@@ -66,7 +67,7 @@ For each PR this prints the head SHA, mergeability, check counts, every failing 
 
 **4. Commit and push once per PR.** Every push re-triggers CI and the review bots, so batch the whole round into one push. One commit per logical fix, following the global commit rules. Push with `git push` (`gh stack push` for a stack). Force only with `--force-with-lease` and only after a rebase.
 
-**5. Resolve the bot threads** you handled once the push is on GitHub. That includes the ones you judged not valid. Never reply.
+**5. Resolve the bot threads** you handled once the push is on GitHub. That includes the ones you dismissed with evidence. Never reply.
 
 ```bash
 gh api graphql -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' -f id=<thread id>
@@ -87,7 +88,7 @@ Park a PR and keep going on the rest when:
 
 One line per PR: link, final state and what you fixed. Then only the sections that apply:
 
-- bot findings you dismissed with the reason for each. There is no reply on the thread, so this is the only record.
-- checks you re-ran as flakes or that are still red, with the cause
+- bot findings you dismissed with the evidence for each. There is no reply on the thread, so this is the only record.
+- checks you re-ran as flakes or that are still red, with the evidence
 - parked PRs and what each one needs from Charles
 - open human threads, linked
